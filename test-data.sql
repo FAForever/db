@@ -37,6 +37,7 @@ DELETE FROM game_stats;
 DELETE FROM game_featuredMods;
 DELETE FROM name_history;
 DELETE FROM user_group_assignment;
+DELETE FROM group_permission_assignment;
 DELETE FROM user_group;
 DELETE FROM login;
 DELETE FROM email_domain_blacklist;
@@ -87,6 +88,12 @@ INSERT INTO user_group (id, technical_name, parent_group_id, public, name_key) V
 -- Permissions
 insert into user_group_assignment(user_id, group_id)  values (1, (SELECT id from user_group WHERE technical_name = 'faf_server_administrators'));
 insert into user_group_assignment(user_id, group_id)  values (2, (SELECT id from user_group WHERE technical_name = 'faf_moderators_global'));
+
+-- Moderators may delete reviews (granted by V149 on real databases, but the groups do not exist yet when it runs on a fresh one)
+INSERT INTO group_permission_assignment (group_id, permission_id)
+    SELECT user_group.id, group_permission.id FROM user_group, group_permission
+    WHERE user_group.technical_name IN ('faf_councilor_moderation', 'faf_moderators_global')
+    AND group_permission.technical_name = 'ADMIN_REVIEW';
 
 
 -- UniqueID_exempt
