@@ -30,7 +30,8 @@ INSERT INTO `group_permission` (id, technical_name, name_key) VALUES
 (23,'ADMIN_BROADCAST_MESSAGE','permission_group.admin_broadcast_message'),
 (24,'ADMIN_JOIN_CHANNEL','permission_group.admin_join_channel'),
 (25,'ADMIN_ACCOUNT_NAME_CHANGE', 'permission_group.admin_account_name_change'),
-(26,'SCRAPER', 'permission_group.scraper')
+(26,'SCRAPER', 'permission_group.scraper'),
+(27,'ADMIN_REVIEW', 'permission_group.admin_review')
 -- add new row above this comment (don't forget to append the comma to the previous one)
 ON DUPLICATE KEY UPDATE
     technical_name=VALUES(technical_name),
